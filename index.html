@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEAST MODE — Personal Fitness RPG</title>
+  <meta name="description" content="BEAST MODE personal fitness RPG interface — Phase 1 dark cinematic foundation.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/beast-logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-nav-target="dashboard" aria-label="BEAST MODE Dashboard">
+          <img src="assets/icons/beast-logo.svg" alt="BEAST MODE emblem" class="brand-logo" width="40" height="40">
+          <div class="brand-text">
+            <span class="brand-name">BEAST MODE</span>
+            <span class="brand-sub">Fitness RPG · v1.0</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <p class="nav-group-label">Command</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item is-active" data-view-target="dashboard" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </span>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view-target="nutrition">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20c4.4 0 8-3.6 8-8 0-3.2-1.9-6-4.7-7.2L12 10 8.7 4.8A8 8 0 0 0 4 12c0 4.4 3.6 8 8 8Z"/>
+                  <path d="M12 10v10"/>
+                </svg>
+              </span>
+              <span class="nav-label">Nutrition</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view-target="workouts">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+                </svg>
+              </span>
+              <span class="nav-label">Workouts</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view-target="supplements">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7l-10 10Z"/>
+                  <path d="m8.5 8.5 7 7"/>
+                </svg>
+              </span>
+              <span class="nav-label">Supplements</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view-target="steps">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 4v4l3 2M10 14l-2 6M14 14l2 6"/>
+                  <circle cx="12" cy="4" r="1.5"/>
+                  <path d="M7 11l5-1 4 2"/>
+                </svg>
+              </span>
+              <span class="nav-label">Daily Steps</span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="nav-group-label">Progression</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item" data-view-target="challenges">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/>
+                </svg>
+              </span>
+              <span class="nav-label">Challenges</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view-target="achievements">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/>
+                  <path d="M6 4h12v6a6 6 0 0 1-12 0V4Z"/>
+                  <path d="M12 16v4M8 20h8"/>
+                </svg>
+              </span>
+              <span class="nav-label">Achievements</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view-target="analytics">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+                </svg>
+              </span>
+              <span class="nav-label">Analytics</span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="nav-group-label">System</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item" data-view-target="settings">
+              <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                </svg>
+              </span>
+              <span class="nav-label">Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="athlete-mini-card">
+          <div class="athlete-avatar" aria-hidden="true">BM</div>
+          <div class="athlete-meta">
+            <span class="athlete-name" id="sidebarAthleteName">Athlete</span>
+            <span class="athlete-rank" id="sidebarAthleteRank">LVL 1 · 0 XP</span>
+          </div>
+        </div>
+        <p class="sidebar-disclaimer">Live Storage · Local Data Engine v6</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Daily performance overview &amp; RPG status</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-pill status-pill-demo" id="topbarDataPill" title="Connected to live localStorage via BeastDB">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="topbarDataPillText">Live Storage</span>
+          </span>
+          <span class="status-pill status-pill-phase">v1.0 · Complete</span>
+        </div>
+      </header>
+
+      <!-- Page Views Container -->
+      <main class="content-area" id="mainContent" tabindex="-1">
+
+        <!-- VIEW 1: DASHBOARD (100% Live Reactive via BeastDB.subscribe) -->
+        <section class="page-view is-active" id="view-dashboard" data-view="dashboard" aria-label="Dashboard">
+          <!-- Cinematic Hero Card -->
+          <article class="hero-card">
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <span id="dashHeroTitle">Iron Vanguard</span>
+                <span class="eyebrow-sep" aria-hidden="true">/</span>
+                <span id="dashHeroDate">Today</span>
+              </div>
+              <h2 class="hero-heading">Build the Discipline.<br>Level the Physique.</h2>
+              <p class="hero-copy">
+                Live command center connected directly to your stored nutrition, workout sessions, personal records, steps, and XP transactions. Every edit updates instantly.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" data-nav-target="workouts">Open Workouts</button>
+                <button type="button" class="btn btn-ghost" data-nav-target="nutrition">Log Nutrition</button>
+              </div>
+            </div>
+
+            <div class="hero-xp-panel">
+              <div class="hero-xp-header">
+                <span class="hero-xp-label">Live XP Progression</span>
+                <span class="demo-tag">Live</span>
+              </div>
+              <div class="hero-level-row">
+                <span class="hero-level-num" id="dashHeroLevel">LVL 1</span>
+                <span class="hero-xp-value" id="dashHeroXpValue">0 / 1,000 XP</span>
+              </div>
+              <div class="progress-track progress-track-lg" role="progressbar" id="dashHeroXpTrack" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="XP progress toward next level">
+                <div class="progress-fill progress-fill-glow" id="dashHeroXpFill" style="width: 0%;"></div>
+              </div>
+              <p class="hero-xp-foot" id="dashHeroXpFoot">1,000 XP remaining to reach <strong>Level 2</strong></p>
+            </div>
+          </article>
+
+          <!-- RPG & Output Primary Grid -->
+          <div class="section-header">
+            <h3 class="section-title">RPG &amp; Training Status</h3>
+            <span class="section-badge">Live from BeastDB</span>
+          </div>
+
+          <div class="stats-grid stats-grid-rpg" id="dashRpgGrid"></div>
+
+          <!-- Nutrition Macros Grid -->
+          <div class="section-header">
+            <h3 class="section-title">Daily Energy &amp; Macros</h3>
+            <span class="section-badge">Live from Today's Food Entries</span>
+          </div>
+
+          <div class="stats-grid stats-grid-macros" id="dashMacroGrid"></div>
+
+          <!-- Secondary Live Panels: Missions, Supplements, PRs, Recent XP & Achievements -->
+          <div class="preview-split">
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Daily Missions</h3>
+                  <p class="panel-sub">Auto-generated from today's real stored records.</p>
+                </div>
+                <span class="demo-tag">Live</span>
+              </div>
+              <ul class="quest-list" id="dashDailyMissions"></ul>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Weekly Missions</h3>
+                  <p class="panel-sub">Monday – Sunday calendar progress.</p>
+                </div>
+                <span class="demo-tag">Live</span>
+              </div>
+              <ul class="quest-list" id="dashWeeklyMissions"></ul>
+            </article>
+          </div>
+
+          <div class="preview-split">
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Recent XP Transactions</h3>
+                  <p class="panel-sub">Auditable ledger with automatic reversals.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav-target="achievements">Open Ledger</button>
+              </div>
+              <ul class="quest-list" id="dashRecentXp"></ul>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Recent Achievements</h3>
+                  <p class="panel-sub">Badges unlocked by real milestones.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav-target="achievements">All Badges</button>
+              </div>
+              <ul class="quest-list" id="dashRecentAchievements"></ul>
+            </article>
+          </div>
+
+          <div class="preview-split">
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Today's Supplements</h3>
+                  <p class="panel-sub">Scheduled supplement completion synced live.</p>
+                </div>
+                <span class="demo-tag">Live</span>
+              </div>
+              <div id="dashSuppSummary"></div>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Recent Personal Records</h3>
+                  <p class="panel-sub">Automatically computed from completed sets (Epley est. 1RM).</p>
+                </div>
+                <span class="demo-tag">Live</span>
+              </div>
+              <ul class="quest-list" id="dashPrList"></ul>
+            </article>
+          </div>
+
+          <article class="panel-card" style="margin-top: 16px;">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">System &amp; Module Status</h3>
+                <p class="panel-sub">Reactive updates powered by <code>BeastDB.subscribe()</code>.</p>
+              </div>
+              <span class="status-pill status-pill-phase" id="dashSchemaPill">Schema v5</span>
+            </div>
+            <ul class="foundation-list">
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>Data Engine &amp; Backups — Live (Settings)</span>
+              </li>
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>Nutrition Tracker &amp; Custom Foods — Live</span>
+              </li>
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>Workout Engine, Routines &amp; PRs — Live</span>
+              </li>
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>Supplements &amp; Manual Step Tracker — Live</span>
+              </li>
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>RPG Engine, XP Ledger, Streaks &amp; Badges — Live</span>
+              </li>
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>Challenges Engine (7 / 14 / 28-Day &amp; Custom) — Live</span>
+              </li>
+              <li>
+                <span class="dot-active" aria-hidden="true"></span>
+                <span>Analytics, Progress Report &amp; Charts — Live</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-ghost btn-full" data-nav-target="settings">Open Settings &amp; Backups</button>
+          </article>
+        </section>
+
+        <!-- VIEW 2: NUTRITION -->
+        <section class="page-view" id="view-nutrition" data-view="nutrition" aria-label="Nutrition" hidden>
+          <!-- Toast Notification -->
+          <div class="nutrition-toast" id="nutritionToast" role="status" aria-live="polite" hidden></div>
+
+          <!-- Date Navigation & Primary Action Toolbar -->
+          <div class="nutrition-toolbar">
+            <div class="date-controls">
+              <button type="button" class="btn btn-ghost btn-sm" id="nutritionPrevDayBtn" aria-label="Previous day">&larr;</button>
+              <div class="date-picker-group">
+                <input type="date" id="nutritionDateInput" class="date-input" aria-label="Select nutrition log date">
+                <span class="date-friendly-label" id="nutritionDateLabel">Today</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="nutritionNextDayBtn" aria-label="Next day">&rarr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="nutritionTodayBtn">Today</button>
+              <select id="nutritionHistorySelect" class="compact-select history-select" aria-label="Jump to logged date">
+                <option value="">No logged days yet</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="openAddFoodBtn">+ Add Food</button>
+          </div>
+
+          <!-- Live Daily Energy & Macro Cards -->
+          <div class="section-header">
+            <h2 class="section-title">Daily Energy &amp; Macros</h2>
+            <span class="section-badge">Live Storage · Calculated from Food Entries</span>
+          </div>
+          <div class="stats-grid stats-grid-macros" id="nutritionMacroGrid"></div>
+
+          <!-- Main Two-Column Layout: Meals + Custom Food Library -->
+          <div class="nutrition-layout">
+            <div class="meals-column">
+              <div class="section-header">
+                <h2 class="section-title">Meals Breakdown</h2>
+                <span class="section-badge">Breakfast · Lunch · Dinner · Snacks</span>
+              </div>
+              <div class="meals-stack" id="nutritionMealsContainer"></div>
+            </div>
+
+            <aside class="library-column" aria-label="Custom Food Library">
+              <div class="section-header">
+                <h2 class="section-title">Saved Food Library</h2>
+                <span class="section-badge">Reusable Templates</span>
+              </div>
+              <article class="panel-card library-panel">
+                <div class="library-head">
+                  <input type="search" id="librarySearchInput" class="search-input" placeholder="Search saved foods..." aria-label="Search saved foods">
+                  <button type="button" class="btn btn-ghost btn-sm" id="openCustomFoodBtn">+ Save Food</button>
+                </div>
+                <p class="panel-sub library-note">Saved foods stay separate from logged history. Editing a saved food never alters past meals.</p>
+                <ul class="library-list" id="customFoodLibraryList"></ul>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 3: WORKOUTS -->
+        <section class="page-view" id="view-workouts" data-view="workouts" aria-label="Workouts" hidden>
+          <div class="nutrition-toast" id="workoutToast" role="status" aria-live="polite" hidden></div>
+
+          <!-- Active Session Quick Banner -->
+          <div class="active-session-banner" id="activeWorkoutBanner" hidden></div>
+
+          <!-- Sub-Tab Navigation -->
+          <div class="workout-tabs-bar" role="tablist" aria-label="Workout engine sections">
+            <div class="workout-tabs">
+              <button type="button" class="workout-tab is-active" data-workout-tab="overview" role="tab" aria-selected="true">Overview</button>
+              <button type="button" class="workout-tab" data-workout-tab="session" role="tab" aria-selected="false">Active Session</button>
+              <button type="button" class="workout-tab" data-workout-tab="routines" role="tab" aria-selected="false">Routines</button>
+              <button type="button" class="workout-tab" data-workout-tab="exercises" role="tab" aria-selected="false">Exercises</button>
+              <button type="button" class="workout-tab" data-workout-tab="history" role="tab" aria-selected="false">History</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="startBlankWorkoutBtn">+ Start Workout</button>
+          </div>
+
+          <!-- TAB 1: OVERVIEW -->
+          <div class="workout-panel" data-workout-panel="overview">
+            <div class="stats-grid" id="workoutOverviewGrid"></div>
+
+            <div class="preview-split">
+              <article class="panel-card" id="todayWorkoutCard"></article>
+              <article class="panel-card" id="weeklyFrequencyCard"></article>
+            </div>
+
+            <div class="section-header">
+              <h2 class="section-title">Personal Records</h2>
+              <span class="section-badge">Estimated 1RM uses Epley: Weight × (1 + Reps / 30)</span>
+            </div>
+            <article class="panel-card">
+              <ul class="food-list" id="recentPrList"></ul>
+            </article>
+          </div>
+
+          <!-- TAB 2: ACTIVE SESSION -->
+          <div class="workout-panel" data-workout-panel="session" hidden>
+            <div class="session-stack" id="activeSessionContainer"></div>
+          </div>
+
+          <!-- TAB 3: ROUTINES -->
+          <div class="workout-panel" data-workout-panel="routines" hidden>
+            <div class="section-header">
+              <h2 class="section-title">Saved Workout Routines</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="openRoutineModalBtn">+ New Routine</button>
+            </div>
+            <div class="routines-grid" id="routinesList"></div>
+          </div>
+
+          <!-- TAB 4: EXERCISE LIBRARY -->
+          <div class="workout-panel" data-workout-panel="exercises" hidden>
+            <div class="nutrition-toolbar" style="margin-bottom: 14px;">
+              <div class="date-controls" style="flex: 1;">
+                <input type="search" id="exerciseSearchInput" class="search-input" style="max-width: 300px;" placeholder="Search exercises..." aria-label="Search exercises">
+                <select id="exerciseCategoryFilter" class="compact-select history-select" aria-label="Filter by muscle group">
+                  <option value="all">All Categories</option>
+                  <option value="chest">Chest</option>
+                  <option value="back">Back</option>
+                  <option value="shoulders">Shoulders</option>
+                  <option value="biceps">Biceps</option>
+                  <option value="triceps">Triceps</option>
+                  <option value="legs">Legs</option>
+                  <option value="abs">Abs</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="openExerciseModalBtn">+ Add Custom Exercise</button>
+            </div>
+            <article class="panel-card">
+              <ul class="food-list" id="exerciseLibraryList"></ul>
+            </article>
+          </div>
+
+          <!-- TAB 5: HISTORY & COMPARE -->
+          <div class="workout-panel" data-workout-panel="history" hidden>
+            <div class="section-header">
+              <h2 class="section-title">Session Comparison</h2>
+              <span class="section-badge">Compare two completed workouts</span>
+            </div>
+            <article class="panel-card" style="margin-bottom: 16px;">
+              <div class="compare-controls">
+                <select id="compareSessionA" class="text-input" aria-label="Select Session A"></select>
+                <select id="compareSessionB" class="text-input" aria-label="Select Session B"></select>
+              </div>
+              <div id="compareSessionsOutput" style="margin-top: 12px;"></div>
+            </article>
+
+            <div class="section-header">
+              <h2 class="section-title">Workout History</h2>
+              <select id="historyStatusFilter" class="compact-select history-select" aria-label="Filter workout history by status">
+                <option value="all">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="in_progress">In Progress</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="meals-stack" id="workoutHistoryList"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SUPPLEMENTS -->
+        <section class="page-view" id="view-supplements" data-view="supplements" aria-label="Supplements" hidden>
+          <div class="nutrition-toast" id="suppToast" role="status" aria-live="polite" hidden></div>
+
+          <div class="demo-banner" role="note" style="margin-bottom: 14px;">
+            <p><strong>Tracking Tool Only:</strong> Log your own supplement schedule and intake history. BEAST MODE does not recommend doses or medical treatments.</p>
+          </div>
+
+          <div class="workout-tabs-bar" role="tablist" aria-label="Supplement sections">
+            <div class="workout-tabs">
+              <button type="button" class="workout-tab is-active" data-supp-tab="checklist" role="tab" aria-selected="true">Daily Checklist</button>
+              <button type="button" class="workout-tab" data-supp-tab="library" role="tab" aria-selected="false">My Supplements</button>
+              <button type="button" class="workout-tab" data-supp-tab="history" role="tab" aria-selected="false">History &amp; Missed</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openAddSuppBtn">+ Add Supplement</button>
+          </div>
+
+          <div class="stats-grid supp-stats-grid" id="suppStatsGrid" style="margin-bottom: 18px;"></div>
+
+          <!-- TAB 1: DAILY CHECKLIST -->
+          <div class="workout-panel" data-supp-panel="checklist">
+            <div class="nutrition-toolbar" style="margin-bottom: 14px;">
+              <div class="date-controls">
+                <button type="button" class="btn btn-ghost btn-sm" id="suppPrevDayBtn" aria-label="Previous day">&larr;</button>
+                <div class="date-picker-group">
+                  <input type="date" id="suppDateInput" class="date-input" aria-label="Select supplement checklist date">
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="suppNextDayBtn" aria-label="Next day">&rarr;</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="suppTodayBtn">Today</button>
+              </div>
+              <span class="section-badge">Schedules update future checklists without altering past logs</span>
+            </div>
+            <article class="panel-card">
+              <ul class="food-list" id="suppChecklist"></ul>
+            </article>
+          </div>
+
+          <!-- TAB 2: MY SUPPLEMENTS -->
+          <div class="workout-panel" data-supp-panel="library" hidden>
+            <article class="panel-card">
+              <ul class="food-list" id="suppDefsList"></ul>
+            </article>
+          </div>
+
+          <!-- TAB 3: HISTORY & MISSED -->
+          <div class="workout-panel" data-supp-panel="history" hidden>
+            <div class="section-header">
+              <h2 class="section-title">Missed Scheduled Intakes (Past 14 Days)</h2>
+              <span class="section-badge">Past dates without completed logs</span>
+            </div>
+            <article class="panel-card" style="margin-bottom: 16px;">
+              <ul class="food-list" id="suppMissedList"></ul>
+            </article>
+
+            <div class="section-header">
+              <h2 class="section-title">Historical Intake Log</h2>
+              <span class="section-badge">Separate snapshots</span>
+            </div>
+            <article class="panel-card">
+              <ul class="food-list" id="suppHistoryList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 5: DAILY STEPS -->
+        <section class="page-view" id="view-steps" data-view="steps" aria-label="Daily Steps" hidden>
+          <div class="nutrition-toast" id="stepsToast" role="status" aria-live="polite" hidden></div>
+
+          <div class="demo-banner" role="note" style="margin-bottom: 14px;">
+            <p><strong>Manual Step Tracking:</strong> Enter and edit your daily step totals manually. Automatic phone sensor syncing is not claimed or enabled.</p>
+          </div>
+
+          <div class="nutrition-toolbar" style="margin-bottom: 18px;">
+            <div class="date-controls">
+              <button type="button" class="btn btn-ghost btn-sm" id="stepsPrevDayBtn" aria-label="Previous day">&larr;</button>
+              <div class="date-picker-group">
+                <input type="date" id="stepsDateInput" class="date-input" aria-label="Select step log date">
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="stepsNextDayBtn" aria-label="Next day">&rarr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="stepsTodayBtn">Today</button>
+            </div>
+            <span class="section-badge">Estimated distance uses ~0.762 m avg stride</span>
+          </div>
+
+          <div class="stats-grid" id="stepsStatsGrid" style="margin-bottom: 18px;"></div>
+
+          <div class="preview-split" style="margin-top: 0; margin-bottom: 18px;">
+            <!-- Manual Daily Step Entry -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Log / Edit Daily Steps</h2>
+                  <p class="panel-sub">Saves cleanly to the selected date without affecting other days.</p>
+                </div>
+              </div>
+              <form id="stepsEntryForm" class="modal-form" novalidate>
+                <div class="form-field">
+                  <label for="stepsCountInput" class="field-label">Step Count</label>
+                  <div class="input-with-unit">
+                    <input type="number" id="stepsCountInput" min="0" max="200000" step="1" placeholder="10000" required>
+                    <span class="input-unit">steps</span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="stepsNotesInput" class="field-label">Notes (optional)</label>
+                  <input type="text" id="stepsNotesInput" class="text-input" maxlength="300" placeholder="Morning walk, incline treadmill...">
+                </div>
+                <p class="form-error-box" id="stepsEntryError" role="alert" hidden></p>
+                <button type="submit" class="btn btn-primary">Save Daily Steps</button>
+              </form>
+            </article>
+
+            <!-- Step Goal Target -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Daily Step Target</h2>
+                  <p class="panel-sub">Default is 10,000 steps. Synced directly with Settings &amp; Dashboard.</p>
+                </div>
+              </div>
+              <form id="stepsTargetForm" class="modal-form" novalidate>
+                <div class="form-field">
+                  <label for="stepsTargetInput" class="field-label">Daily Target</label>
+                  <div class="input-with-unit">
+                    <input type="number" id="stepsTargetInput" min="500" max="100000" step="1" required>
+                    <span class="input-unit">steps</span>
+                  </div>
+                </div>
+                <p class="form-error-box" id="stepsTargetError" role="alert" hidden></p>
+                <button type="submit" class="btn btn-ghost">Update Target</button>
+              </form>
+            </article>
+          </div>
+
+          <!-- Weekly Step Chart -->
+          <article class="panel-card" style="margin-bottom: 18px;">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Weekly Step Chart</h2>
+                <p class="panel-sub" id="stepsWeeklyMeta">Monday – Sunday</p>
+              </div>
+              <span class="demo-tag">Interactive</span>
+            </div>
+            <div class="step-chart-container" id="stepsWeeklyChart" aria-label="Weekly step bar chart"></div>
+          </article>
+
+          <!-- Daily Step History -->
+          <div class="section-header">
+            <h2 class="section-title">Daily Step History</h2>
+            <span class="section-badge">Click Edit to adjust any past day</span>
+          </div>
+          <article class="panel-card">
+            <ul class="food-list" id="stepsHistoryList"></ul>
+          </article>
+        </section>
+
+        <!-- VIEW 6: CHALLENGES -->
+        <section class="page-view" id="view-challenges" data-view="challenges" aria-label="Challenges" hidden>
+          <div class="nutrition-toast" id="challengeToast" role="status" aria-live="polite" hidden></div>
+
+          <!-- Preset Launcher Bar -->
+          <div class="challenge-presets-bar">
+            <button type="button" class="btn btn-primary btn-sm" data-chg-preset="starter_7">7-Day Starter</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-chg-preset="discipline_14">14-Day Discipline</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-chg-preset="beast_28">28-Day BEAST MODE</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-chg-preset="custom">+ Custom Challenge</button>
+          </div>
+
+          <!-- Active Challenge Hero -->
+          <div id="activeChallengeContainer" style="margin-bottom: 18px;"></div>
+
+          <!-- Interactive Calendar & Day Breakdown -->
+          <div class="section-header">
+            <h2 class="section-title">Challenge Calendar</h2>
+            <span class="section-badge">Click any day to inspect objectives · Paused days extend end date</span>
+          </div>
+          <article class="panel-card" id="challengeCalendarContainer" style="margin-bottom: 16px;" hidden></article>
+          <article class="panel-card" id="challengeDayDetail" style="margin-bottom: 18px;" hidden></article>
+
+          <!-- Previous Challenges -->
+          <div class="section-header">
+            <h2 class="section-title">Challenge History &amp; Saved</h2>
+            <span class="section-badge">Historical rules stay immutable</span>
+          </div>
+          <article class="panel-card">
+            <ul class="food-list" id="challengeHistoryList"></ul>
+          </article>
+        </section>
+
+        <!-- VIEW 7: ACHIEVEMENTS & RPG -->
+        <section class="page-view" id="view-achievements" data-view="achievements" aria-label="Achievements" hidden>
+          <div class="workout-tabs-bar" role="tablist" aria-label="RPG & Achievements sections">
+            <div class="workout-tabs">
+              <button type="button" class="workout-tab is-active" data-rpg-tab="badges" role="tab" aria-selected="true">Badges &amp; Ranks</button>
+              <button type="button" class="workout-tab" data-rpg-tab="missions" role="tab" aria-selected="false">Missions &amp; Streaks</button>
+              <button type="button" class="workout-tab" data-rpg-tab="ledger" role="tab" aria-selected="false">XP Ledger</button>
+            </div>
+            <span class="status-pill status-pill-demo">Auditable XP</span>
+          </div>
+
+          <div class="stats-grid" id="rpgStatsGrid" style="margin-bottom: 18px;"></div>
+
+          <!-- TAB 1: BADGES & RANKS -->
+          <div class="workout-panel" data-rpg-panel="badges">
+            <div class="section-header">
+              <h2 class="section-title">Rank Progression Ladder</h2>
+              <span class="section-badge">Rookie (1–4) · Fighter (5–9) · Warrior (10–19) · Beast (20–34) · Legend (35+)</span>
+            </div>
+            <div class="badge-grid" id="achievementsBadgeGrid"></div>
+          </div>
+
+          <!-- TAB 2: MISSIONS & STREAKS -->
+          <div class="workout-panel" data-rpg-panel="missions" hidden>
+            <div class="preview-split" style="margin-top: 0; margin-bottom: 16px;">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">Daily Missions</h3>
+                    <p class="panel-sub">Generated live from today's records.</p>
+                  </div>
+                </div>
+                <ul class="quest-list" id="rpgDailyMissionsList"></ul>
+              </article>
+
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">Weekly Missions</h3>
+                    <p class="panel-sub">Calendar week (Monday – Sunday).</p>
+                  </div>
+                </div>
+                <ul class="quest-list" id="rpgWeeklyMissionsList"></ul>
+              </article>
+            </div>
+
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3 class="panel-title">Daily Consistency Streak</h3>
+                  <p class="panel-sub" id="rpgStreakSummary">Current: 0d · Longest: 0d</p>
+                </div>
+              </div>
+              <div class="streak-pills" id="rpgStreakHistory" style="margin-bottom: 16px;"></div>
+
+              <form id="rpgStreakConfigForm" class="streak-config-form">
+                <span class="field-label">Activities counting toward streak:</span>
+                <div class="streak-checks">
+                  <label class="checkbox-row"><input type="checkbox" data-streak-key="nutrition"><span>Nutrition</span></label>
+                  <label class="checkbox-row"><input type="checkbox" data-streak-key="workouts"><span>Workouts</span></label>
+                  <label class="checkbox-row"><input type="checkbox" data-streak-key="supplements"><span>Supplements</span></label>
+                  <label class="checkbox-row"><input type="checkbox" data-streak-key="steps"><span>Steps</span></label>
+                  <label class="checkbox-row"><input type="checkbox" data-streak-require-all="true"><span>Require ALL selected</span></label>
+                </div>
+              </form>
+            </article>
+          </div>
+
+          <!-- TAB 3: XP LEDGER -->
+          <div class="workout-panel" data-rpg-panel="ledger" hidden>
+            <div class="section-header">
+              <h2 class="section-title">Auditable XP Transaction Ledger</h2>
+              <select id="xpLedgerFilter" class="compact-select history-select" aria-label="Filter XP transactions">
+                <option value="all">All Transactions</option>
+                <option value="awarded">Awarded</option>
+                <option value="correction">Corrections</option>
+                <option value="reversed">Reversed</option>
+              </select>
+            </div>
+            <p class="panel-sub" style="margin-bottom: 12px;">Total XP is strictly computed from this append-only ledger. Editing or deleting source activities appends reversals/corrections automatically — transactions are never silently deleted.</p>
+            <article class="panel-card">
+              <ul class="food-list" id="xpLedgerList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 8: ANALYTICS -->
+        <section class="page-view" id="view-analytics" data-view="analytics" aria-label="Analytics" hidden>
+          <!-- Time Range Selector Toolbar -->
+          <div class="nutrition-toolbar" style="margin-bottom: 14px;">
+            <div class="date-controls">
+              <label for="analyticsRangeSelect" class="field-label" style="margin-right: 4px;">Range</label>
+              <select id="analyticsRangeSelect" class="compact-select history-select" aria-label="Select analytics time range">
+                <option value="7d">Last 7 days</option>
+                <option value="14d" selected>Last 14 days</option>
+                <option value="28d">Last 28 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="all">All time</option>
+                <option value="custom">Custom date range</option>
+              </select>
+              <div class="date-controls" id="analyticsCustomDates" hidden>
+                <input type="date" id="analyticsStartDate" class="date-input date-picker-group" aria-label="Custom start date">
+                <span class="food-macros">to</span>
+                <input type="date" id="analyticsEndDate" class="date-input date-picker-group" aria-label="Custom end date">
+              </div>
+            </div>
+            <span class="section-badge" id="analyticsRangeLabel">Last 14 days</span>
+          </div>
+
+          <!-- Sub-tabs -->
+          <div class="workout-tabs-bar" role="tablist" aria-label="Analytics categories">
+            <div class="workout-tabs">
+              <button type="button" class="workout-tab is-active" data-an-tab="overview" role="tab" aria-selected="true">Progress Report</button>
+              <button type="button" class="workout-tab" data-an-tab="nutrition" role="tab" aria-selected="false">Nutrition</button>
+              <button type="button" class="workout-tab" data-an-tab="workouts" role="tab" aria-selected="false">Workouts</button>
+              <button type="button" class="workout-tab" data-an-tab="steps_supps" role="tab" aria-selected="false">Steps &amp; Supps</button>
+              <button type="button" class="workout-tab" data-an-tab="rpg_chg" role="tab" aria-selected="false">RPG &amp; Challenges</button>
+            </div>
+            <span class="status-pill status-pill-demo">Live SVG</span>
+          </div>
+
+          <!-- TAB 1: PROGRESS REPORT -->
+          <div class="workout-panel" data-an-panel="overview">
+            <div class="stats-grid" id="anOverviewGrid" style="margin-bottom: 18px;"></div>
+
+            <article class="panel-card" style="margin-bottom: 16px;">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Activity Consistency Heatmap</h2>
+                  <p class="panel-sub">Intensity 0–4 based on Nutrition, Completed Workouts, Steps &amp; Supplements logged per day.</p>
+                </div>
+              </div>
+              <div id="anHeatmap"></div>
+            </article>
+
+            <div class="preview-split" style="margin-top: 0;">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">Consistency Breakdown</h3>
+                    <p class="panel-sub">Actual logged adherence vs configured targets.</p>
+                  </div>
+                </div>
+                <div id="anConsistencyBars"></div>
+              </article>
+
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3 class="panel-title">Insights &amp; Focus Areas</h3>
+                    <p class="panel-sub">Generated strictly from stored records (no fabricated body metrics).</p>
+                  </div>
+                </div>
+                <ul class="foundation-list" id="anHighlightsList"></ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- TAB 2: NUTRITION -->
+          <div class="workout-panel" data-an-panel="nutrition" hidden>
+            <div class="preview-split" style="margin-top: 0; margin-bottom: 16px;">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div><h3 class="panel-title">Daily Calorie Intake</h3><p class="panel-sub">Dashed line indicates current daily target.</p></div>
+                </div>
+                <div id="anCalorieChart"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div><h3 class="panel-title">Daily Protein Trend</h3><p class="panel-sub">Grams logged per calendar day.</p></div>
+                </div>
+                <div id="anProteinChart"></div>
+              </article>
+            </div>
+            <article class="panel-card">
+              <div class="panel-head"><div><h3 class="panel-title">Average Daily Intake (Logged Days)</h3></div></div>
+              <div id="anNutSummary"></div>
+            </article>
+          </div>
+
+          <!-- TAB 3: WORKOUTS -->
+          <div class="workout-panel" data-an-panel="workouts" hidden>
+            <div class="preview-split" style="margin-top: 0; margin-bottom: 16px;">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div><h3 class="panel-title">Strength Progression (Est. 1RM)</h3><p class="panel-sub">Epley estimate from completed workouts only.</p></div>
+                  <select id="analyticsExerciseSelect" class="compact-select history-select" aria-label="Choose exercise for strength curve"></select>
+                </div>
+                <div id="anStrengthChart"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-head"><div><h3 class="panel-title">Muscle Group Distribution</h3><p class="panel-sub">Completed sets per muscle category.</p></div></div>
+                <div id="anMuscleChart"></div>
+              </article>
+            </div>
+            <article class="panel-card">
+              <div class="panel-head"><div><h3 class="panel-title">Personal Record History</h3><p class="panel-sub">Heaviest lifted &amp; Epley estimated 1RM.</p></div></div>
+              <ul class="food-list" id="anPrHistory"></ul>
+            </article>
+          </div>
+
+          <!-- TAB 4: STEPS & SUPPLEMENTS -->
+          <div class="workout-panel" data-an-panel="steps_supps" hidden>
+            <div class="preview-split" style="margin-top: 0;">
+              <article class="panel-card">
+                <div class="panel-head"><div><h3 class="panel-title">Daily Steps Trend</h3><p class="panel-sub">Manual step entries vs daily target (estimated distance ~0.762 m/step).</p></div></div>
+                <div id="anStepsChart"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-head"><div><h3 class="panel-title">Supplement Consistency</h3><p class="panel-sub">Active scheduled supplements only.</p></div></div>
+                <div id="anSuppChart"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- TAB 5: RPG & CHALLENGES -->
+          <div class="workout-panel" data-an-panel="rpg_chg" hidden>
+            <div class="preview-split" style="margin-top: 0; margin-bottom: 16px;">
+              <article class="panel-card">
+                <div class="panel-head"><div><h3 class="panel-title">Daily Net XP Earned</h3><p class="panel-sub">Includes auditable reversals &amp; corrections.</p></div></div>
+                <div id="anXpChart"></div>
+              </article>
+              <article class="panel-card">
+                <div class="panel-head"><div><h3 class="panel-title">XP by Activity Source</h3><p class="panel-sub">Derived directly from xpTransactions.</p></div></div>
+                <div id="anXpByActivity"></div>
+              </article>
+            </div>
+            <article class="panel-card">
+              <div class="panel-head"><div><h3 class="panel-title">Challenge Performance Summary</h3><p class="panel-sub">Evaluated using immutable challenge snapshots.</p></div></div>
+              <div class="compare-grid" id="anChallengeStats"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 9: SETTINGS -->
+        <section class="page-view" id="view-settings" data-view="settings" aria-label="Settings" hidden>
+          <div class="settings-stack">
+            <!-- Profile & Fitness Targets -->
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Profile &amp; Daily Fitness Targets</h2>
+                  <p class="panel-sub">Saved persistently to browser <code>localStorage</code> with validation.</p>
+                </div>
+                <span class="status-pill status-pill-demo">Live Storage</span>
+              </div>
+
+              <form id="targetsForm" class="targets-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="targetCalories" class="field-label">Daily Calorie Target</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="targetCalories" name="calories" min="800" max="10000" step="1" required>
+                      <span class="input-unit">kcal</span>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="targetProtein" class="field-label">Protein Target</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="targetProtein" name="protein" min="20" max="500" step="1" required>
+                      <span class="input-unit">g</span>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="targetCarbs" class="field-label">Carbohydrate Target</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="targetCarbs" name="carbs" min="0" max="1200" step="1" required>
+                      <span class="input-unit">g</span>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="targetFats" class="field-label">Fat Target</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="targetFats" name="fats" min="15" max="350" step="1" required>
+                      <span class="input-unit">g</span>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="targetSteps" class="field-label">Daily Step Target</label>
+                    <div class="input-with-unit">
+                      <input type="number" id="targetSteps" name="steps" min="500" max="100000" step="1" required>
+                      <span class="input-unit">steps</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="saveTargetsBtn">Save Targets</button>
+                  <p class="form-status" id="targetsFeedback" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </article>
+
+            <!-- Data Management: Export / Import / Backup / Restore -->
+            <div class="settings-layout">
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Data Management &amp; Backups</h2>
+                    <p class="panel-sub">Export, import, and restore snapshots without losing historical records.</p>
+                  </div>
+                  <span class="status-pill status-pill-phase" id="dbSchemaBadge">Schema v1</span>
+                </div>
+
+                <div class="recovery-alert" id="dbWarningBanner" role="alert" hidden></div>
+
+                <div class="storage-summary-grid">
+                  <div class="mini-spec">
+                    <span class="mini-spec-label">Stored Records</span>
+                    <span class="mini-spec-value" id="dbTotalRecords">0</span>
+                  </div>
+                  <div class="mini-spec">
+                    <span class="mini-spec-label">Backups</span>
+                    <span class="mini-spec-value" id="dbBackupCount">0</span>
+                  </div>
+                  <div class="mini-spec">
+                    <span class="mini-spec-label">Storage Footprint</span>
+                    <span class="mini-spec-value" id="dbBytesUsed">0 KB</span>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-name">Export data as JSON</span>
+                    <p class="setting-desc">Downloads a versioned backup file with all profile, target, and daily records.</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost" id="exportJsonBtn">Export JSON</button>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <label for="importModeSelect" class="setting-name">Import JSON file</label>
+                    <p class="setting-desc">Merge safely adds new records without overwriting existing entries.</p>
+                    <select id="importModeSelect" class="compact-select" aria-label="Import mode">
+                      <option value="merge">Merge (preserve existing)</option>
+                      <option value="replace">Replace all (auto-backups first)</option>
+                    </select>
+                  </div>
+                  <label class="btn btn-ghost file-btn" for="importJsonInput">Choose JSON</label>
+                  <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <span class="setting-name">Local Backup Snapshots</span>
+                    <p class="setting-desc">Stores up to 10 rotating snapshots inside browser storage.</p>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="createBackupBtn">Create Backup</button>
+                </div>
+
+                <ul class="backup-list" id="backupList" aria-label="Saved local backups"></ul>
+                <p class="setting-feedback" id="dataFeedback" role="status" aria-live="polite"></p>
+              </article>
+
+              <div class="settings-side-col">
+                <article class="panel-card">
+                  <div class="panel-head">
+                    <div>
+                      <h2 class="panel-title">UI Preferences</h2>
+                      <p class="panel-sub">Preserved from Phase 1 using <code>BeastStorage</code>.</p>
+                    </div>
+                    <span class="status-pill status-pill-phase">UI Shell</span>
+                  </div>
+
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <label for="rememberViewToggle" class="setting-name">Remember last active page</label>
+                      <p class="setting-desc">Restores the last sidebar tab on reload via <code>localStorage</code>.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="rememberViewToggle">
+                      <span class="switch-slider" aria-hidden="true"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-row">
+                    <div class="setting-info">
+                      <span class="setting-name">Reset UI preferences</span>
+                      <p class="setting-desc">Clears saved interface preferences only. User records remain untouched.</p>
+                    </div>
+                    <button type="button" class="btn btn-ghost" id="resetUiPrefsBtn">Reset UI State</button>
+                  </div>
+
+                  <p class="setting-feedback" id="settingsFeedback" role="status" aria-live="polite"></p>
+                </article>
+
+                <article class="panel-card">
+                  <div class="panel-head">
+                    <div>
+                      <h3 class="panel-title">Architecture Overview</h3>
+                      <p class="panel-sub">Zero frameworks, zero build step.</p>
+                    </div>
+                  </div>
+                  <dl class="meta-list">
+                    <div>
+                      <dt>Stack</dt>
+                      <dd>HTML5 · CSS3 · Vanilla JS ES6+</dd>
+                    </div>
+                    <div>
+                      <dt>Project Phase</dt>
+                      <dd>Phase 8 — v1.0 Complete</dd>
+                    </div>
+                    <div>
+                      <dt>Storage Engine</dt>
+                      <dd>BeastDB · Schema v6</dd>
+                    </div>
+                    <div>
+                      <dt>Dashboard Data</dt>
+                      <dd>100% Live Reactive Storage</dd>
+                    </div>
+                  </dl>
+                  <button type="button" class="btn btn-primary" data-nav-target="dashboard">Back to Dashboard</button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Food Modal -->
+  <div class="modal-backdrop" id="foodModal" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="foodModalTitle">Add Food Entry</h2>
+          <p class="modal-sub" id="foodBasisHint">Nutrition values below are per 100g</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="foodModal" aria-label="Close Add Food modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="foodForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field field-span-2">
+            <label for="foodNameInput" class="field-label">Food Name</label>
+            <input type="text" id="foodNameInput" class="text-input" maxlength="100" placeholder="e.g. Grilled Chicken Breast" required>
+          </div>
+
+          <div class="form-field">
+            <label for="foodMealSelect" class="field-label">Meal Category</label>
+            <select id="foodMealSelect" class="text-input">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snacks">Snacks</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="foodDateInput" class="field-label">Date</label>
+            <input type="date" id="foodDateInput" class="text-input" required>
+          </div>
+
+          <div class="form-field">
+            <label for="foodBasisSelect" class="field-label">Nutrition Basis</label>
+            <select id="foodBasisSelect" class="text-input">
+              <option value="per100g">Per 100g</option>
+              <option value="perServing">Per Serving</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="foodQuantityInput" class="field-label" id="foodQuantityLabel">Quantity (grams)</label>
+            <div class="input-with-unit">
+              <input type="number" id="foodQuantityInput" min="0.1" max="10000" step="1" value="100" required>
+              <span class="input-unit" id="foodQuantityUnit">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-divider"><span>Nutrition Facts (Base Values)</span></div>
+
+        <div class="modal-grid modal-grid-4">
+          <div class="form-field">
+            <label for="foodCaloriesInput" class="field-label">Calories</label>
+            <div class="input-with-unit">
+              <input type="number" id="foodCaloriesInput" min="0" max="5000" step="0.1" placeholder="165" required>
+              <span class="input-unit">kcal</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="foodProteinInput" class="field-label">Protein</label>
+            <div class="input-with-unit">
+              <input type="number" id="foodProteinInput" min="0" max="500" step="0.1" placeholder="31" required>
+              <span class="input-unit">g</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="foodCarbsInput" class="field-label">Carbs</label>
+            <div class="input-with-unit">
+              <input type="number" id="foodCarbsInput" min="0" max="500" step="0.1" placeholder="0" required>
+              <span class="input-unit">g</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="foodFatsInput" class="field-label">Fats</label>
+            <div class="input-with-unit">
+              <input type="number" id="foodFatsInput" min="0" max="500" step="0.1" placeholder="3.6" required>
+              <span class="input-unit">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-preview-box" aria-live="polite">
+          <span class="live-preview-label">Calculated Consumed Nutrition</span>
+          <div class="live-preview-grid">
+            <div><span class="lp-k">Calories</span><strong id="foodPreviewCalories">0 kcal</strong></div>
+            <div><span class="lp-k">Protein</span><strong id="foodPreviewProtein">0 g</strong></div>
+            <div><span class="lp-k">Carbs</span><strong id="foodPreviewCarbs">0 g</strong></div>
+            <div><span class="lp-k">Fats</span><strong id="foodPreviewFats">0 g</strong></div>
+          </div>
+        </div>
+
+        <label class="checkbox-row" id="foodSaveToLibraryRow">
+          <input type="checkbox" id="foodSaveToLibraryCheck">
+          <span>Also save to Custom Food Library for quick reuse</span>
+        </label>
+
+        <p class="form-error-box" id="foodFormErrors" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="foodModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="foodSubmitBtn">Log Food</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Save / Edit Custom Food Modal -->
+  <div class="modal-backdrop" id="customFoodModal" role="dialog" aria-modal="true" aria-labelledby="customFoodModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="customFoodModalTitle">Save Custom Food</h2>
+          <p class="modal-sub" id="cfBasisHint">Nutrition values below are per 100g</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="customFoodModal" aria-label="Close Custom Food modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="customFoodForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field field-span-2">
+            <label for="cfNameInput" class="field-label">Food Name</label>
+            <input type="text" id="cfNameInput" class="text-input" maxlength="100" placeholder="e.g. Whey Protein Isolate" required>
+          </div>
+          <div class="form-field">
+            <label for="cfMealSelect" class="field-label">Default Meal</label>
+            <select id="cfMealSelect" class="text-input">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snacks">Snacks</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cfBasisSelect" class="field-label">Nutrition Basis</label>
+            <select id="cfBasisSelect" class="text-input">
+              <option value="per100g">Per 100g</option>
+              <option value="perServing">Per Serving</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cfQuantityInput" class="field-label">Default Quantity</label>
+            <div class="input-with-unit">
+              <input type="number" id="cfQuantityInput" min="0.1" max="10000" step="1" value="100" required>
+              <span class="input-unit" id="cfQuantityUnit">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-divider"><span>Nutrition Facts</span></div>
+
+        <div class="modal-grid modal-grid-4">
+          <div class="form-field">
+            <label for="cfCaloriesInput" class="field-label">Calories</label>
+            <div class="input-with-unit">
+              <input type="number" id="cfCaloriesInput" min="0" max="5000" step="0.1" required>
+              <span class="input-unit">kcal</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cfProteinInput" class="field-label">Protein</label>
+            <div class="input-with-unit">
+              <input type="number" id="cfProteinInput" min="0" max="500" step="0.1" required>
+              <span class="input-unit">g</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cfCarbsInput" class="field-label">Carbs</label>
+            <div class="input-with-unit">
+              <input type="number" id="cfCarbsInput" min="0" max="500" step="0.1" required>
+              <span class="input-unit">g</span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cfFatsInput" class="field-label">Fats</label>
+            <div class="input-with-unit">
+              <input type="number" id="cfFatsInput" min="0" max="500" step="0.1" required>
+              <span class="input-unit">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cfNotesInput" class="field-label">Notes (optional)</label>
+          <input type="text" id="cfNotesInput" class="text-input" maxlength="300" placeholder="Brand, prep style, scoop weight...">
+        </div>
+
+        <p class="form-error-box" id="cfFormErrors" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="customFoodModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="cfSubmitBtn">Save to Library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Custom Exercise Modal -->
+  <div class="modal-backdrop" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="exerciseModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="exerciseModalTitle">Add Custom Exercise</h2>
+          <p class="modal-sub">Custom exercises are distinct from built-in starter movements.</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-workout-modal="exerciseModal" aria-label="Close Exercise modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="exerciseForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field field-span-2">
+            <label for="exNameInput" class="field-label">Exercise Name</label>
+            <input type="text" id="exNameInput" class="text-input" maxlength="100" placeholder="e.g. Bulgarian Split Squat" required>
+          </div>
+          <div class="form-field">
+            <label for="exCategorySelect" class="field-label">Muscle Group</label>
+            <select id="exCategorySelect" class="text-input">
+              <option value="chest">Chest</option>
+              <option value="back">Back</option>
+              <option value="shoulders">Shoulders</option>
+              <option value="biceps">Biceps</option>
+              <option value="triceps">Triceps</option>
+              <option value="legs">Legs</option>
+              <option value="abs">Abs</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="exEquipmentSelect" class="field-label">Equipment</label>
+            <select id="exEquipmentSelect" class="text-input">
+              <option value="Barbell">Barbell</option>
+              <option value="Dumbbell">Dumbbell</option>
+              <option value="Cable">Cable</option>
+              <option value="Machine">Machine</option>
+              <option value="EZ-Bar">EZ-Bar</option>
+              <option value="Bodyweight">Bodyweight</option>
+              <option value="Kettlebell">Kettlebell</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field field-span-2">
+            <label for="exDescInput" class="field-label">Description (optional)</label>
+            <input type="text" id="exDescInput" class="text-input" maxlength="400" placeholder="Target muscles or movement cue...">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="exNotesInput" class="field-label">Personal Notes (optional)</label>
+          <input type="text" id="exNotesInput" class="text-input" maxlength="400" placeholder="Seat height, grip width, tempo...">
+        </div>
+        <p class="form-error-box" id="exFormErrors" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-workout-modal="exerciseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Exercise</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Workout Routine Modal -->
+  <div class="modal-backdrop" id="routineModal" role="dialog" aria-modal="true" aria-labelledby="routineModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="routineModalTitle">Create Workout Routine</h2>
+          <p class="modal-sub">Add exercises, reorder them, and set target sets × reps.</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-workout-modal="routineModal" aria-label="Close Routine modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="routineForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field field-span-2">
+            <label for="rtnNameInput" class="field-label">Routine Name</label>
+            <input type="text" id="rtnNameInput" class="text-input" maxlength="100" placeholder="e.g. Push Day A" required>
+          </div>
+          <div class="form-field">
+            <label for="rtnDescInput" class="field-label">Description</label>
+            <input type="text" id="rtnDescInput" class="text-input" maxlength="400" placeholder="Chest, delts & triceps">
+          </div>
+        </div>
+        <div class="modal-divider"><span>Routine Exercises</span></div>
+        <div class="session-add-bar" style="margin-top: 0;">
+          <select id="rtnExercisePicker" class="text-input" aria-label="Select exercise for routine"></select>
+          <button type="button" class="btn btn-ghost btn-sm" id="rtnAddExBtn">+ Add</button>
+        </div>
+        <ul class="food-list" id="rtnDraftList"></ul>
+        <p class="form-error-box" id="rtnFormErrors" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-workout-modal="routineModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Routine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Historical Workout Modal -->
+  <div class="modal-backdrop" id="editWorkoutModal" role="dialog" aria-modal="true" aria-labelledby="editWorkoutModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="editWorkoutModalTitle">Edit Workout Session</h2>
+          <p class="modal-sub">Changing date moves all linked sets cleanly and recalculates PRs.</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-workout-modal="editWorkoutModal" aria-label="Close Edit Workout modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="editWorkoutForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field field-span-2">
+            <label for="ewNameInput" class="field-label">Workout Name</label>
+            <input type="text" id="ewNameInput" class="text-input" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="ewDateInput" class="field-label">Date</label>
+            <input type="date" id="ewDateInput" class="text-input" required>
+          </div>
+          <div class="form-field">
+            <label for="ewDurationInput" class="field-label">Duration (min)</label>
+            <input type="number" id="ewDurationInput" class="text-input" min="0" max="600" step="1">
+          </div>
+          <div class="form-field">
+            <label for="ewStatusSelect" class="field-label">Status</label>
+            <select id="ewStatusSelect" class="text-input">
+              <option value="completed">Completed</option>
+              <option value="in_progress">In Progress</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="ewNotesInput" class="field-label">Session Notes</label>
+          <input type="text" id="ewNotesInput" class="text-input" maxlength="500" placeholder="Energy level, recovery, PR highlights...">
+        </div>
+        <p class="form-error-box" id="ewFormErrors" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-workout-modal="editWorkoutModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Supplement Modal -->
+  <div class="modal-backdrop" id="suppModal" role="dialog" aria-modal="true" aria-labelledby="suppModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="suppModalTitle">Add Supplement</h2>
+          <p class="modal-sub">Define your personal tracking schedule (no medical advice).</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-supp-modal="suppModal" aria-label="Close Supplement modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="suppForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field field-span-2">
+            <label for="suppNameInput" class="field-label">Supplement Name</label>
+            <input type="text" id="suppNameInput" class="text-input" maxlength="100" placeholder="e.g. Creatine Monohydrate" required>
+          </div>
+          <div class="form-field">
+            <label for="suppCategorySelect" class="field-label">Category</label>
+            <select id="suppCategorySelect" class="text-input">
+              <option value="protein">Protein</option>
+              <option value="creatine">Creatine</option>
+              <option value="vitamins">Vitamins</option>
+              <option value="minerals">Minerals</option>
+              <option value="hydration">Hydration</option>
+              <option value="pre_workout">Pre-Workout</option>
+              <option value="recovery">Recovery</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-field field-span-2">
+            <label for="suppServingInput" class="field-label">Serving Description (optional)</label>
+            <input type="text" id="suppServingInput" class="text-input" maxlength="80" placeholder="e.g. 1 scoop (personal label)">
+          </div>
+          <div class="form-field">
+            <label for="suppScheduleType" class="field-label">Schedule</label>
+            <select id="suppScheduleType" class="text-input">
+              <option value="daily">Every Day</option>
+              <option value="weekdays">Selected Weekdays</option>
+              <option value="custom_dates">Custom Dates</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="weekday-picker" id="suppWeekdayGroup" hidden>
+          <span class="field-label">Select Weekdays</span>
+          <div class="weekday-chips">
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="0"><span>Sun</span></label>
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="1"><span>Mon</span></label>
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="2"><span>Tue</span></label>
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="3"><span>Wed</span></label>
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="4"><span>Thu</span></label>
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="5"><span>Fri</span></label>
+            <label class="weekday-chip"><input type="checkbox" data-supp-weekday="6"><span>Sat</span></label>
+          </div>
+        </div>
+
+        <div class="form-field" id="suppCustomDatesGroup" hidden>
+          <label for="suppCustomDatesInput" class="field-label">Custom Dates (comma-separated YYYY-MM-DD)</label>
+          <input type="text" id="suppCustomDatesInput" class="text-input" placeholder="2026-12-20, 2026-12-24">
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="suppActiveCheck" checked>
+          <span>Active (include in daily checklist)</span>
+        </label>
+
+        <div class="form-field">
+          <label for="suppNotesInput" class="field-label">Notes (optional)</label>
+          <input type="text" id="suppNotesInput" class="text-input" maxlength="300" placeholder="Brand, timing preference...">
+        </div>
+
+        <p class="form-error-box" id="suppFormErrors" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-supp-modal="suppModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Supplement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Challenge Modal (With Rule Snapshot Confirmation) -->
+  <div class="modal-backdrop" id="challengeModal" role="dialog" aria-modal="true" aria-labelledby="challengeModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="challengeModalTitle">Create Challenge</h2>
+          <p class="modal-sub">Target rules are snapshotted at start so later target edits never alter history.</p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-chg-modal="challengeModal" aria-label="Close Challenge modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="challengeForm" class="modal-form" novalidate>
+        <div class="modal-grid">
+          <div class="form-field">
+            <label for="chgTypeSelect" class="field-label">Challenge Type</label>
+            <select id="chgTypeSelect" class="text-input">
+              <option value="starter_7">7-Day Starter</option>
+              <option value="discipline_14">14-Day Discipline</option>
+              <option value="beast_28">28-Day BEAST MODE</option>
+              <option value="custom">Custom Duration</option>
+            </select>
+          </div>
+          <div class="form-field field-span-2">
+            <label for="chgTitleInput" class="field-label">Title</label>
+            <input type="text" id="chgTitleInput" class="text-input" maxlength="120" required>
+          </div>
+          <div class="form-field">
+            <label for="chgDurationInput" class="field-label">Duration (days)</label>
+            <input type="number" id="chgDurationInput" class="text-input" min="1" max="365" step="1" required>
+          </div>
+          <div class="form-field">
+            <label for="chgStartDateInput" class="field-label">Start Date</label>
+            <input type="date" id="chgStartDateInput" class="text-input" required>
+          </div>
+          <div class="form-field">
+            <label for="chgXpRewardInput" class="field-label">Completion XP</label>
+            <input type="number" id="chgXpRewardInput" class="text-input" min="0" max="100000" step="10" required>
+          </div>
+        </div>
+
+        <div class="modal-divider"><span>Snapshotted Targets</span></div>
+        <div class="modal-grid modal-grid-4">
+          <div class="form-field">
+            <label for="chgCaloriesInput" class="field-label">Calories</label>
+            <input type="number" id="chgCaloriesInput" class="text-input" min="800" max="10000" step="1">
+          </div>
+          <div class="form-field">
+            <label for="chgProteinInput" class="field-label">Protein (g)</label>
+            <input type="number" id="chgProteinInput" class="text-input" min="20" max="500" step="1">
+          </div>
+          <div class="form-field">
+            <label for="chgStepsInput" class="field-label">Steps</label>
+            <input type="number" id="chgStepsInput" class="text-input" min="500" max="100000" step="100">
+          </div>
+          <div class="form-field">
+            <label for="chgSuppPctInput" class="field-label">Supp %</label>
+            <input type="number" id="chgSuppPctInput" class="text-input" min="0" max="100" step="10">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="chgWpwInput" class="field-label">Target Workouts / Week</label>
+          <input type="number" id="chgWpwInput" class="text-input" min="1" max="7" step="1" style="max-width: 140px;">
+        </div>
+
+        <div class="modal-divider"><span>Objectives Counting Toward Completion</span></div>
+        <div class="streak-checks">
+          <label class="checkbox-row"><input type="checkbox" data-chg-obj="calories" checked><span>Calories</span></label>
+          <label class="checkbox-row"><input type="checkbox" data-chg-obj="protein" checked><span>Protein</span></label>
+          <label class="checkbox-row"><input type="checkbox" data-chg-obj="workout" checked><span>Workout</span></label>
+          <label class="checkbox-row"><input type="checkbox" data-chg-obj="steps" checked><span>Steps</span></label>
+          <label class="checkbox-row"><input type="checkbox" data-chg-obj="supplements" checked><span>Supplements</span></label>
+        </div>
+
+        <p class="form-error-box" id="chgFormErrors" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-chg-modal="challengeModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="chgReviewBtn">Review &amp; Start</button>
+        </div>
+      </form>
+
+      <!-- Confirmation Step -->
+      <div id="challengeConfirmStep" class="modal-form" hidden>
+        <div class="live-preview-box" id="challengeConfirmSummary"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="chgBackEditBtn">Back</button>
+          <button type="button" class="btn btn-primary" id="chgConfirmStartBtn">Confirm &amp; Start Challenge</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level-Up Celebration Toast -->
+  <div class="level-up-toast" id="levelUpToast" role="status" aria-live="assertive" hidden></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/data-store.js"></script>
+  <script src="js/nutrition.js"></script>
+  <script src="js/workouts.js"></script>
+  <script src="js/supplements.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/rpg.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
